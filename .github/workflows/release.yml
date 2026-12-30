@@ -46,10 +46,6 @@ jobs:
             target: aarch64
             manylinux: "off"
             is_linux: false
-          - runner: macos-15-intel
-            target: x86_64
-            manylinux: "off"
-            is_linux: false
           - runner: windows-latest
             target: x64
             manylinux: "off"
