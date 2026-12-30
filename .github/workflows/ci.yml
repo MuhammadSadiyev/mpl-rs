@@ -32,6 +32,16 @@ jobs:
       - name: Verify crate package contents
         run: cargo package --list
 
+  msrv:
+    name: MSRV (Rust 1.88.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.88.0
+      - uses: Swatinem/rust-cache@v2
+      - name: Check all targets with MSRV
+        run: cargo check --all-targets --locked
+
   python:
     name: Python Wheel (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
@@ -55,6 +65,17 @@ jobs:
         with:
           command: sdist
           args: --manifest-path crates/mpl-py/Cargo.toml --out dist
+      - name: Test clean-dir sdist install (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          TMPDIR="$(mktemp -d)"
+          cp dist/*.tar.gz "$TMPDIR/"
+          python -m venv "$TMPDIR/venv"
+          "$TMPDIR/venv/bin/pip" install --upgrade pip maturin numpy
+          (cd "$TMPDIR" && "$TMPDIR/venv/bin/pip" install --no-build-isolation *.tar.gz)
+          (cd "$TMPDIR" && "$TMPDIR/venv/bin/python" -c "import mpl_rs, numpy as np; fig, ax = mpl_rs.subplots(); ax.plot(np.linspace(0, 1, 16), np.linspace(0, 1, 16)); assert fig.render_png()[:8] == b'\x89PNG\r\n\x1a\n'; print('sdist import & render OK')")
+          rm -rf "$TMPDIR"
       - name: Install wheel and test dependencies
         shell: bash
         run: |
