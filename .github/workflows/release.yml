@@ -42,7 +42,7 @@ jobs:
             target: aarch64
             manylinux: auto
             is_linux: true
-          - runner: macos-14
+          - runner: macos-latest
             target: aarch64
             manylinux: "off"
             is_linux: false
