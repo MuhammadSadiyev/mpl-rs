@@ -1,0 +1,35 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "mpl-rs"
+version = "0.1.0"
+description = "High-performance static 2D scientific plotting engine in Rust with GIL-free Python/NumPy bindings (PNG, SVG, PDF)"
+readme = "../../README.md"
+license = { text = "MIT OR Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+keywords = ["plotting", "matplotlib", "chart", "visualization", "scientific", "rust"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+
+[project.urls]
+Homepage = "https://github.com/MuhammadSadiyev/mpl-rs"
+Repository = "https://github.com/MuhammadSadiyev/mpl-rs"
+
+[tool.maturin]
+module-name = "mpl_rs"
+features = ["extension-module"]

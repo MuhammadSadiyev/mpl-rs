@@ -1,0 +1,19 @@
+[package]
+name = "mpl-py"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+
+[lib]
+name = "mpl_rs"
+crate-type = ["cdylib"]
+
+[features]
+default = []
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+mpl-rs = { path = "../..", default-features = true }
+pyo3 = "0.30"
+numpy = "0.30"
+rayon = "1.12"

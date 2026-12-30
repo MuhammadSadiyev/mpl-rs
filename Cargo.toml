@@ -1,0 +1,68 @@
+[workspace]
+members = [".", "crates/mpl-py"]
+default-members = ["."]
+
+[package]
+name = "mpl-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+description = "High-performance static 2D scientific plotting engine inspired by Matplotlib (PNG, SVG, PDF)"
+readme = "README.md"
+repository = "https://github.com/MuhammadSadiyev/mpl-rs"
+homepage = "https://github.com/MuhammadSadiyev/mpl-rs"
+keywords = ["plotting", "matplotlib", "chart", "visualization", "scientific"]
+categories = ["visualization", "science", "graphics"]
+exclude = [
+    "/.github",
+    "/.venv",
+    "/benchmarks",
+    "/crates",
+    "/docs",
+    "/bench_*.png",
+    "/out*.png",
+    "/out*.svg",
+    "/out*.pdf",
+]
+
+[features]
+default = ["svg", "raster", "pdf", "bundled-font"]
+svg = []
+png = ["dep:png"]
+raster = ["dep:tiny-skia", "png"]
+pdf = ["dep:pdf-writer", "dep:miniz_oxide"]
+bundled-font = []
+
+[dependencies]
+thiserror = "2"
+rustybuzz = "0.20"
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"], optional = true }
+png = { version = "0.18", optional = true }
+pdf-writer = { version = "0.16", optional = true }
+miniz_oxide = { version = "0.9", optional = true }
+
+[dev-dependencies]
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+
+[[example]]
+name = "smoke"
+required-features = ["svg", "raster", "pdf", "bundled-font"]
+
+[[example]]
+name = "profile"
+required-features = ["svg", "raster", "bundled-font"]
+
+[[example]]
+name = "showcase"
+required-features = ["svg", "raster", "pdf", "bundled-font"]
+
+[[bench]]
+name = "line_1m"
+harness = false
+required-features = ["raster", "bundled-font"]
+
+[[bench]]
+name = "scatter_100k"
+harness = false
+required-features = ["raster", "bundled-font"]
