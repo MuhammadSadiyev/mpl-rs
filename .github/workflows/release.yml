@@ -126,6 +126,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      HAS_PYPI_TOKEN: ${{ secrets.PYPI_API_TOKEN != '' }}
+      HAS_CARGO_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -148,19 +151,19 @@ jobs:
           files: dist/*
           generate_release_notes: true
       - name: Publish to PyPI
-        if: ${{ secrets.PYPI_API_TOKEN != '' }}
+        if: env.HAS_PYPI_TOKEN == 'true'
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           password: ${{ secrets.PYPI_API_TOKEN }}
           packages-dir: dist/
       - name: Skip PyPI publish (secret missing)
-        if: ${{ secrets.PYPI_API_TOKEN == '' }}
+        if: env.HAS_PYPI_TOKEN != 'true'
         run: echo "::notice::PYPI_API_TOKEN secret is not configured; skipping PyPI upload."
       - name: Publish root crate to crates.io
-        if: ${{ secrets.CARGO_REGISTRY_TOKEN != '' }}
+        if: env.HAS_CARGO_TOKEN == 'true'
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
         run: cargo publish --locked
       - name: Skip crates.io publish (secret missing)
-        if: ${{ secrets.CARGO_REGISTRY_TOKEN == '' }}
+        if: env.HAS_CARGO_TOKEN != 'true'
         run: echo "::notice::CARGO_REGISTRY_TOKEN secret is not configured; skipping crates.io publish."
